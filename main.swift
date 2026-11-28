@@ -115,6 +115,17 @@ final class Store: ObservableObject {
             kept += 1
             if kept > pinLimit { items[i].pinned = false }
         }
+        pinnedFirst()
+    }
+
+    // Item yang di-pin selalu di atas; urutan di dalam tiap kelompok tetap
+    private func pinnedFirst() {
+        items = items.filter(\.pinned) + items.filter { !$0.pinned }
+    }
+
+    // Taruh clip di paling atas kelompoknya (pin atau biasa)
+    private func place(_ clip: Clip) {
+        items.insert(clip, at: clip.pinned ? 0 : pinCount)
     }
 
     // MARK: Tambah
@@ -185,7 +196,7 @@ final class Store: ObservableObject {
         guard let i = items.firstIndex(where: { $0.id == id }) else { return }
         var clip = items.remove(at: i)
         clip.date = Date()
-        items.insert(clip, at: 0)
+        place(clip)
         save()
     }
 
@@ -195,7 +206,7 @@ final class Store: ObservableObject {
             clip = items.remove(at: i)
             clip.date = Date()
         }
-        items.insert(clip, at: 0)
+        place(clip)
         trim()
         save()
     }
@@ -237,6 +248,7 @@ final class Store: ObservableObject {
         let pinnedDup = items.contains { $0.id != id && !$0.isImage && $0.text == text && $0.pinned }
         if pinnedDup { items[i].pinned = true }
         items.removeAll { $0.id != id && !$0.isImage && $0.text == text }
+        if pinnedDup { pinnedFirst() }
         selected = max(0, min(selected, items.count - 1))
         save()
         return true
@@ -252,7 +264,9 @@ final class Store: ObservableObject {
             NSSound.beep()
             return
         }
-        items[i].pinned.toggle()
+        var clip = items.remove(at: i)
+        clip.pinned.toggle()
+        place(clip)
         save()
     }
 

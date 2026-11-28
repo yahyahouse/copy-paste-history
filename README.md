@@ -37,7 +37,7 @@ Requires macOS 13 or later. Runs on both Apple Silicon and Intel.
 • Windows-style popup panel (like Win+V), opens at your cursor with Cmd+Shift+V
 • Click an item or press Enter to paste it right away
 • Saves images too: screenshots copied to the clipboard (Cmd+Ctrl+Shift+4), images copied from a browser or any app
-• Pin important items so they never get removed
+• Pin important items so they never get removed; pinned items always stay at the top of the list
 • Edit text items: click the pencil button, press E, or right-click → Edit. Save with Cmd+S, or "Save & Paste" with Cmd+Return. You're asked before unsaved changes are thrown away
 • Right-click any item for Paste, Copy Only, Edit, Pin and Delete
 • Delete button on every item, plus "Clear all" for everything that isn't pinned
