@@ -1,6 +1,6 @@
 cask "clip-history" do
-  version "1.9.0"
-  sha256 "31af02145b5b726cb5413a1edbd0dd49966a63d4e5ef4802601fa943ac900015"
+  version "1.10.0"
+  sha256 "fa1d8a0a284f0a53b8100cda1daf79b487c3f0fceebc49f8164a857980d1ec21"
 
   url "https://github.com/yahyahouse/copy-paste-history/releases/download/v#{version}/ClipHistory-#{version}.dmg"
   name "Clip History"
